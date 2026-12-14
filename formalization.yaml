@@ -27,9 +27,10 @@ project:
     obtained from affine automorphisms of hillCap with codimension-2 fixed-point flat.
     Scope boundary: these are constructive lower bounds (together with the Hill-cap
     reflection-lift obstruction), not upper bounds or exact maximum cap sizes (which remain open
-    for d ≥ 7). Asymptotically, simultaneousBound n grows like (56 + √3520)^(n/6) ≈ 2.205204^n,
-    which does not surpass Tyrrell's (2022) asymptotic lower bound 2.218^n for sufficiently large
-    n. The product-closure classification is specifically relative to arbitrary direct products of
+    for d ≥ 7). Asymptotically, simultaneousBound n grows with exponential base
+    (56 + √3520)^(1/6) ≈ 2.206261 (distinct from the separately proved uniform bound
+    (5513 / 2500)^n = (2.2052)^n for n ≥ 159), which does not surpass Tyrrell's (2022) asymptotic
+    lower bound 2.218^n for sufficiently large n. The product-closure classification is specifically relative to arbitrary direct products of
     the 22-entry table secantTable, not all constructions in the literature. All 37 compared
     theorems in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry outside
     Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
@@ -154,7 +155,9 @@ sources:
     note: >-
       Improved the asymptotic cap-set lower bound to 2.218^n using generalized product
       constructions over Hill's cap and admissible weight-set templates. Our simultaneousBound
-      asymptotic rate (≈ 2.205204^n) does not surpass Tyrrell's 2.218^n for sufficiently large n.
+      asymptotic exponential base (56 + √3520)^(1/6) ≈ 2.206261 (and the separately proved uniform
+      bound (5513 / 2500)^n = (2.2052)^n for n ≥ 159) does not surpass Tyrrell's 2.218^n for
+      sufficiently large n.
   - title: "About Some Large Cap Sets"
     type: paper
     id: "doi:10.51408/csit2025_23"
@@ -207,9 +210,11 @@ status:
     NoncentralSubstitutionRecords, the benchmark-table comparison in CapProductComparison, and
     the explicit product maximizers first_gains and first_maximizers in SecantProductComparison)
     are also compiled sorry-free in Solution.lean but are outside comparator.json. Out of scope:
-    upper bounds or exact maximum cap sizes in AG(d, 3) for d ≥ 7, asymptotic lower bounds above
-    2.205204^n (Tyrrell 2022 achieves 2.218^n asymptotically), and global priority claims over
-    constructions outside the fixed 22-entry table secantTable.
+    upper bounds or exact maximum cap sizes in AG(d, 3) for d ≥ 7, asymptotic lower bounds
+    surpassing the family's exponential base (56 + √3520)^(1/6) ≈ 2.206261 (Tyrrell 2022 achieves
+    2.218^n asymptotically; here simultaneousBound_growth verifies the uniform lower bound
+    (5513 / 2500)^n = (2.2052)^n for n ≥ 159), and global priority claims over constructions
+    outside the fixed 22-entry table secantTable.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -262,9 +267,10 @@ fidelity:
     are the classical maximum cap sizes included as benchmark inputs (only making the
     product-closure upper comparison against simultaneousBound stronger).
     (5) Scope boundary: all finite-dimensional and infinite-dimensional cap theorems are
-    constructive lower bounds, not optimality proofs; simultaneousBound n grows as ≈ 2.205204^n
-    (below Tyrrell's asymptotic 2.218^n); and secant_product_iff classifies gains specifically
-    against direct products of secantTable.
+    constructive lower bounds, not optimality proofs; simultaneousBound n has asymptotic exponential
+    base (56 + √3520)^(1/6) ≈ 2.206261 (with explicit uniform lower bound (5513 / 2500)^n =
+    (2.2052)^n proved for all n ≥ 159, still below Tyrrell's asymptotic 2.218^n); and
+    secant_product_iff classifies gains specifically against direct products of secantTable.
 review:
   status: unreviewed
   reviewers:

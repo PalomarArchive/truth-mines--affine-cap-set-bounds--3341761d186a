@@ -40,9 +40,11 @@ three distinct vectors satisfying `a • x + b • y + c • z = 0` for nonzero 
 - **Scope boundary**: This repository formalizes explicit constructive lower bounds in `AG(d, 3)`
   and `PG(d - 1, 3)` together with the affine-centroid reflection-lift obstruction on `hillCap`.
   It does **not** prove upper bounds or optimality for maximum cap sizes in `AG(d, 3)` (`d ≥ 7`),
-  which remain open. Asymptotically, the recursive family `simultaneousBound n` grows like
-  `(56 + √3520)^(n / 6) ≈ 2.205204^n`, which does **not** surpass Tyrrell's asymptotic lower bound
-  `2.218^n` for sufficiently large `n`. The product-closure classification (`secant_product_iff`,
+  which remain open. Asymptotically, the recursive family `simultaneousBound n` grows with
+  exponential base `(56 + √3520)^(1 / 6) ≈ 2.206261` (while `simultaneousBound_growth` establishes
+  the explicit uniform lower bound `(5513 / 2500)^n = (2.2052)^n` for all `n ≥ 159`, sharp at
+  `n = 158`); this does **not** surpass Tyrrell's asymptotic lower bound `2.218^n` for sufficiently
+  large `n`. The product-closure classification (`secant_product_iff`,
   `beats_secant_products`, `last_secant_product_exception`) is strictly relative to arbitrary direct
   products of the fixed 22-entry table `secantTable` (`d = 1..22`), not all constructions in the
   literature.
