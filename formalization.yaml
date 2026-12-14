@@ -1,0 +1,431 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Lower Bounds for Affine and Projective Ternary Cap Sets and an Affine-Centroid Reflection-Lift Obstruction on Hill's Cap"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib establishing explicit lower bounds for
+    affine ternary cap sets in AG(d, 3) = (ZMod 3)^d and projective caps in PG(d - 1, 3), an
+    infinite-dimension simultaneous-substitution construction for all d ≥ 21 with an exact
+    product-closure classification against a 22-dimensional reference table, and an
+    affine-centroid reflection-lift obstruction theorem for Hill's 112-cap in AG(6, 3). The 37
+    compared declarations in Challenge.lean include: (1) definition-fidelity and projective
+    reduction theorems (isCapSet_iff_forall_ne, isCapSet_iff_no_three_ap,
+    isCapSet_dim1_card_le_two, isProjectiveCap_dim2_card_le_two, projectivize); (2) source-based
+    affine cap constructions for d = 6..11 (sizes 112, 236, 512, 1104, 2432, 5744); (3)
+    secant-extension, extendable-product, and ovoid affine cap constructions for d = 12..22
+    (sizes 13048, 27776, 60704, 129792, symmetric 296192, 671552, 1520272, 3261440, 7073216,
+    15698944, symmetric 35840000); (4) projective caps of sizes 29952 in PG(13, 3), 148096 in
+    PG(15, 3), and 17920000 in PG(21, 3); (5) an infinite family of caps of cardinality
+    simultaneousBound n for every n ≥ 21 satisfying simultaneousBound (n + 12) = 112 ·
+    simultaneousBound (n + 6) + 384 · simultaneousBound n, exceeding (5513 / 2500)^n = (2.2052)^n
+    for all n ≥ 159 (sharp at n = 158), additional caps in dimensions 32 (91884617728) and 37
+    (4813098057728), and an exact classification proving simultaneousBound n strictly beats every
+    direct product of entries from secantTable iff n ∈ earlyGains or n ≥ 135 (sharp at n = 134);
+    and (6) the affine-centroid origin-fixing theorem, the sharp upper bound ≤ 16 on every linear
+    codimension-2 subspace section of hillCap (contrasted with an explicit 18-point noncentral
+    affine codimension-2 flat), and the resulting upper bound ≤ 512 on reflection-lift caps
+    obtained from affine automorphisms of hillCap with codimension-2 fixed-point flat.
+    Scope boundary: these are constructive lower bounds (together with the Hill-cap
+    reflection-lift obstruction), not upper bounds or exact maximum cap sizes (which remain open
+    for d ≥ 7). Asymptotically, simultaneousBound n grows like (56 + √3520)^(n/6) ≈ 2.205204^n,
+    which does not surpass Tyrrell's (2022) asymptotic lower bound 2.218^n for sufficiently large
+    n. The product-closure classification is specifically relative to arbitrary direct products of
+    the 22-entry table secantTable, not all constructions in the literature. All 37 compared
+    theorems in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05B25"
+    - "51E22"
+    - "11B25"
+sources:
+  - title: "Caps and codes"
+    type: paper
+    id: "doi:10.1016/0012-365x(78)90120-6"
+    location: "Discrete Mathematics 22(2) (1978), 111-137"
+    authors:
+      - Raymond Hill
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Constructed the 56-cap in PG(5, 3), whose central double in AG(6, 3) is Hill's 112-cap
+      formalized directly as hillCap and used as a building block across higher-dimensional
+      constructions and the affine-centroid reflection-lift obstruction.
+  - title: "Lower bounds on mt(r, s)"
+    type: paper
+    id: "doi:10.1016/0097-3165(78)90026-2"
+    location: "Journal of Combinatorial Theory, Series A 25(1) (1978), 1-13"
+    authors:
+      - A.C Mukhopadhyay
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Introduced product-type constructions for caps in finite projective and affine spaces;
+      this formalization adapts three-layer and extended-product constructions in AG(d, 3).
+  - title: "Maximal three-independent subsets of {0, 1, 2}^n"
+    type: paper
+    id: "doi:10.1007/bf01388452"
+    location: "Designs, Codes and Cryptography 4(3) (1994), 203-211"
+    authors:
+      - A. R. Calderbank
+      - P. C. Fishburn
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Constructed the 236-point cap in AG(7, 3) formalized here (cap7), whose 7-dimensional
+      (172, 64, 64) pairwise-cap triple decomposition also drives the iterated substitution
+      recurrence recurrenceSizes.
+  - title: "Large Caps in Small Spaces"
+    type: paper
+    id: "doi:10.1023/a:1011216716700"
+    location: "Designs, Codes and Cryptography 23(2) (2001), 197-212"
+    authors:
+      - Yves Edel
+      - Jürgen Bierbrauer
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Introduced the recursive product and cap-construction framework in small ternary affine
+      and projective spaces, including the 2432-cap in AG(10, 3) formalized here (cap10) and
+      the 12928-cap in AG(12, 3) compiled in NoncentralSubstitutionRecords.
+  - title: "Extensions of Generalized Product Caps"
+    type: paper
+    id: "doi:10.1023/a:1027365901231"
+    location: "Designs, Codes and Cryptography 31(1) (2004), 5-14"
+    authors:
+      - Yves Edel
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Established generalized product caps and asymptotic lower bounds (2.217389)^n via
+      projective extensions; this formalization adapts generalized product, coordinate
+      substitution, and secant-extension ideas to explicit finite-dimensional and recursive
+      constructions in AG(d, 3).
+  - title: "Mathematical discoveries from program search with large language models"
+    type: paper
+    id: "doi:10.1038/s41586-023-06924-6"
+    location: "Nature 625 (2024), 468-475"
+    authors:
+      - Bernardino Romera-Paredes
+      - Mohammadamin Barekatain
+      - Alexander Novikov
+      - Matej Balog
+      - M. Pawan Kumar
+      - Emilien Dupont
+      - Francisco J. R. Ruiz
+      - Jordan S. Ellenberg
+      - Pengming Wang
+      - Omar Fawzi
+      - Pushmeet Kohli
+      - Alhussein Fawzi
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Constructed a 512-point cap set in AG(8, 3) via program search; this repository formalizes
+      a certified 512-point cap in AG(8, 3) (cap8) and uses its 3-layer embedding in higher
+      dimensions.
+  - title: "Large caps in F_3^9 and F_3^{11}"
+    type: paper
+    id: "arXiv:2611.19543"
+    location: "arXiv:2611.19543 (2026)"
+    authors:
+      - Matthew Holden
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Constructed caps of size 1104 in AG(9, 3) and 5744 in AG(11, 3) (formalized here as cap9
+      and cap11) using hyperplane-section substitution and 3-layer constructions.
+  - title: "New Lower Bounds for Cap Sets"
+    type: paper
+    id: "arXiv:2209.10045"
+    location: "arXiv:2209.10045 (2022)"
+    authors:
+      - Fred Tyrrell
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Improved the asymptotic cap-set lower bound to 2.218^n using generalized product
+      constructions over Hill's cap and admissible weight-set templates. Our simultaneousBound
+      asymptotic rate (≈ 2.205204^n) does not surpass Tyrrell's 2.218^n for sufficiently large n.
+  - title: "About Some Large Cap Sets"
+    type: paper
+    id: "doi:10.51408/csit2025_23"
+    location: "Computer Science and Information Technologies (CSIT 2025)"
+    authors:
+      - Iskandar Karapetyan
+      - Karen Karapetyan
+    relationship: background
+    note: >-
+      Constructs explicit finite-dimensional affine ternary caps in medium dimensions, providing
+      background context for constructive lower bounds in AG(d, 3).
+  - title: "A New Method for Constructing Cap Sets"
+    type: paper
+    id: "doi:10.1109/codassca69992.2026.00058"
+    location: "CODASSCA 2026 (also circulated as arXiv:2601.16917)"
+    authors:
+      - Iskandar Karapetyan
+      - Karen Karapetyan
+    relationship: background
+    note: >-
+      Presents an iterative method for constructing explicit finite-dimensional cap sets in
+      AG(d, 3), providing background context for finite-dimensional lower bounds.
+  - title: "On large subsets of F_q^n with no three-term arithmetic progression"
+    type: paper
+    id: "doi:10.4007/annals.2017.185.1.8"
+    location: "Annals of Mathematics 185(1) (2017), 339-343"
+    authors:
+      - Jordan Ellenberg
+      - Dion Gijswijt
+    relationship: background
+    note: >-
+      Proved the exponential upper bound O(2.756^n) for cap sets in F_3^n, framing the
+      exponential growth-rate problem alongside constructive lower bounds.
+  - title: "Maximal caps in AG(6, 3)"
+    type: paper
+    id: "doi:10.1007/s10623-007-9132-z"
+    location: "Designs, Codes and Cryptography 46(3) (2008), 243-259"
+    authors:
+      - Aaron Potechin
+    relationship: background
+    note: >-
+      Proved that 112 is the exact maximum cardinality of a cap set in AG(6, 3), establishing
+      optimality of Hill's 112-cap formalized here as hillCap.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 37 compared declarations in
+    Challenge.lean using only the three standard Lean axioms (propext, Classical.choice,
+    Quot.sound), zero native_decide, and zero sorries outside Challenge.lean. Companion theorems
+    in AffineCapSetBounds/ (including intermediate noncentral-substitution bounds in
+    NoncentralSubstitutionRecords, the benchmark-table comparison in CapProductComparison, and
+    the explicit product maximizers first_gains and first_maximizers in SecantProductComparison)
+    are also compiled sorry-free in Solution.lean but are outside comparator.json. Out of scope:
+    upper bounds or exact maximum cap sizes in AG(d, 3) for d ≥ 7, asymptotic lower bounds above
+    2.205204^n (Tyrrell 2022 achieves 2.218^n asymptotically), and global priority claims over
+    constructions outside the fixed 22-entry table secantTable.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical discovery, construction, and complete Lean 4.35.0 formalization of
+        the 15 core AffineCapSetBounds modules in the source workspace (per-commit model
+        identifiers were not logged in git metadata); and (2) an Antigravity agent session on
+        2026-12-14 carrying out standalone Palomar Comparator packaging, separating the proof-free
+        Challenge.lean interface with transparent elementary definitions (including hillCap,
+        IsProjectiveCap, simultaneousBound, and definition-fidelity checks), verifying all DOIs,
+        arXiv IDs, and Palomar Registry lookups live, and running the deterministic hygiene audit
+        and remote Lean/Comparator verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all 37 theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons and prior-art
+    searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Five modeling, interface, and scope details deserve explicit disclosure:
+    (1) Zero-sum vs 3-term arithmetic progression definition: IsCapSet S requires that every
+    triple x, y, z ∈ S with x + y + z = 0 satisfies x = y ∧ y = z. The compared fidelity theorems
+    isCapSet_iff_forall_ne, isCapSet_iff_no_three_ap, and isCapSet_dim1_card_le_two certify
+    equivalence with forbidding distinct pairs with -(x + y) ∈ S, equivalence with forbidding
+    nontrivial 3-term arithmetic progressions x, x + v, x + 2 • v (v ≠ 0), and non-vacuity in
+    AG(1, 3) (|S| ≤ 2).
+    (2) Projective caps via homogeneous representatives: IsProjectiveCap R models a cap in
+    PG(d - 1, 3) as a finite set R ⊆ (ZMod 3)^d of nonzero vectors with no opposite pair (-x ∉ R)
+    and no three distinct vectors satisfying a nontrivial linear relation a • x + b • y + c • z = 0
+    (a, b, c ≠ 0). Because the only nonzero scalars in ZMod 3 are ±1, forbidding opposite pairs
+    identifies R bijectively with a set of projective points in PG(d - 1, 3), and
+    isProjectiveCap_dim2_card_le_two certifies non-vacuity on PG(1, 3) (|R| ≤ 2).
+    (3) Elementary definition of hillCap: Challenge.lean defines hillCap directly via the ten
+    weight-3 blocks of Hill's 2-(6, 3, 2) design (hillSupports) together with the 32 full-support
+    vectors whose coordinate product equals 1 in ZMod 3, avoiding bitmask encodings in the trusted
+    interface. HillAndCalderbankIngredients.hillCap_eq_union bridges this definition to the
+    internal code-lifted representation used in proofs.
+    (4) Totalization of simultaneousBound and scope of secantTable: simultaneousBound n is
+    totalized to 0 for n < 21 (all existence and recurrence theorems carry explicit hypothesis
+    21 ≤ n). The 22-entry benchmark table secantTable encodes dimensions 1 through 22 at indices
+    0 through 21 (index i corresponds to dimension i.val + 1); entries for d = 6..22 match
+    explicitly constructed caps in Challenge.lean, while entries for d = 1..5 (2, 4, 9, 20, 45)
+    are the classical maximum cap sizes included as benchmark inputs (only making the
+    product-closure upper comparison against simultaneousBound stronger).
+    (5) Scope boundary: all finite-dimensional and infinite-dimensional cap theorems are
+    constructive lower bounds, not optimality proofs; simultaneousBound n grows as ≈ 2.205204^n
+    (below Tyrrell's asymptotic 2.218^n); and secant_product_iff classifies gains specifically
+    against direct products of secantTable.
+review:
+  status: unreviewed
+  reviewers:
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator verification (--paranoid and renamed-module) on the formal proofs"
+    - "Live Crossref DOI, DataCite arXiv, and Palomar Registry lookups, plus deterministic repository audit (not kernel-verified)"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification checks only the
+    Lean proofs of the 37 compared declarations against Challenge.lean; literature comparisons
+    and live Palomar Registry searches (which returned no existing Palomar entries for affine or
+    projective ternary cap sets on 2026-12-14) are not kernel-verified and are subject to
+    coverage limits outside the searched venues.
+alignment:
+  namespace: AffineCapSetBounds
+  statements:
+    - source: "Definition fidelity: cap sets in AG(d, 3) forbid -(x + y) ∈ S for all distinct x, y ∈ S"
+      lean: "AffineCapSetBounds.isCapSet_iff_forall_ne"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: cap sets in AG(d, 3) contain no nontrivial 3-term arithmetic progression"
+      lean: "AffineCapSetBounds.isCapSet_iff_no_three_ap"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: every cap set in AG(1, 3) has size at most 2"
+      lean: "AffineCapSetBounds.isCapSet_dim1_card_le_two"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: every projective cap in PG(1, 3) has size at most 2"
+      lean: "AffineCapSetBounds.isProjectiveCap_dim2_card_le_two"
+      module: Challenge
+      status: proved
+    - source: "Projective reduction: origin-avoiding centrally symmetric 2n-cap in AG(d, 3) yields an n-cap in PG(d - 1, 3)"
+      lean: "AffineCapSetBounds.projectivize"
+      module: Challenge
+      status: proved
+    - source: "Calderbank–Fishburn (1994) 236-point cap set in AG(7, 3)"
+      lean: "AffineCapSetBounds.cap7"
+      module: Challenge
+      status: proved
+    - source: "Romera-Paredes et al. (2024) 512-point cap set in AG(8, 3)"
+      lean: "AffineCapSetBounds.cap8"
+      module: Challenge
+      status: proved
+    - source: "Holden (2026) 1104-point cap set in AG(9, 3)"
+      lean: "AffineCapSetBounds.cap9"
+      module: Challenge
+      status: proved
+    - source: "Edel–Bierbrauer (2001) 2432-point cap set in AG(10, 3)"
+      lean: "AffineCapSetBounds.cap10"
+      module: Challenge
+      status: proved
+    - source: "Holden (2026) 5744-point cap set in AG(11, 3)"
+      lean: "AffineCapSetBounds.cap11"
+      module: Challenge
+      status: proved
+    - source: "Secant-extension 13048-point cap set in AG(12, 3)"
+      lean: "AffineCapSetBounds.cap12"
+      module: Challenge
+      status: proved
+    - source: "Extendable-product 27776-point cap set in AG(13, 3)"
+      lean: "AffineCapSetBounds.cap13"
+      module: Challenge
+      status: proved
+    - source: "Secant-extension 60704-point cap set in AG(14, 3)"
+      lean: "AffineCapSetBounds.cap14"
+      module: Challenge
+      status: proved
+    - source: "Extendable-product 129792-point cap set in AG(15, 3)"
+      lean: "AffineCapSetBounds.cap15"
+      module: Challenge
+      status: proved
+    - source: "Ovoid-product origin-avoiding symmetric 296192-point cap set in AG(16, 3)"
+      lean: "AffineCapSetBounds.cap16_symmetric"
+      module: Challenge
+      status: proved
+    - source: "Noncentral substitution 671552-point cap set in AG(17, 3)"
+      lean: "AffineCapSetBounds.cap17"
+      module: Challenge
+      status: proved
+    - source: "Hill-colouring product 1520272-point cap set in AG(18, 3)"
+      lean: "AffineCapSetBounds.cap18"
+      module: Challenge
+      status: proved
+    - source: "Triple extendable-product 3261440-point cap set in AG(19, 3)"
+      lean: "AffineCapSetBounds.cap19"
+      module: Challenge
+      status: proved
+    - source: "Hill-colouring product 7073216-point cap set in AG(20, 3)"
+      lean: "AffineCapSetBounds.cap20"
+      module: Challenge
+      status: proved
+    - source: "Ovoid-section substitution 15698944-point cap set in AG(21, 3)"
+      lean: "AffineCapSetBounds.cap21"
+      module: Challenge
+      status: proved
+    - source: "Ovoid-product origin-avoiding symmetric 35840000-point cap set in AG(22, 3)"
+      lean: "AffineCapSetBounds.cap22_symmetric"
+      module: Challenge
+      status: proved
+    - source: "Projective 29952-point cap in PG(13, 3)"
+      lean: "AffineCapSetBounds.projective13"
+      module: Challenge
+      status: proved
+    - source: "Projective 148096-point cap in PG(15, 3)"
+      lean: "AffineCapSetBounds.projective15"
+      module: Challenge
+      status: proved
+    - source: "Projective 17920000-point cap in PG(21, 3)"
+      lean: "AffineCapSetBounds.projective21"
+      module: Challenge
+      status: proved
+    - source: "Simultaneous-substitution cap of cardinality simultaneousBound n for every n ≥ 21"
+      lean: "AffineCapSetBounds.hasCap_simultaneousBound"
+      module: Challenge
+      status: proved
+    - source: "Second-order linear recurrence simultaneousBound (n + 12) = 112 · simultaneousBound (n + 6) + 384 · simultaneousBound n for n ≥ 21"
+      lean: "AffineCapSetBounds.simultaneousBound_recurrence"
+      module: Challenge
+      status: proved
+    - source: "First twelve values of simultaneousBound for dimensions 21 through 32"
+      lean: "AffineCapSetBounds.simultaneousBound_first_values"
+      module: Challenge
+      status: proved
+    - source: "Additional simultaneous-substitution caps in AG(32, 3) (91884617728) and AG(37, 3) (4813098057728) exceeding simultaneousBound"
+      lean: "AffineCapSetBounds.cap32_and_cap37"
+      module: Challenge
+      status: proved
+    - source: "Exponential lower bound simultaneousBound n > (5513 / 2500)^n for all n ≥ 159, sharp at n = 158"
+      lean: "AffineCapSetBounds.simultaneousBound_growth"
+      module: Challenge
+      status: proved
+    - source: "Exact classification of dimensions n where simultaneousBound n strictly exceeds every direct product from secantTable"
+      lean: "AffineCapSetBounds.secant_product_iff"
+      module: Challenge
+      status: proved
+    - source: "Certified cap of size simultaneousBound n strictly beating every direct product from secantTable for n ∈ earlyGains ∨ 135 ≤ n"
+      lean: "AffineCapSetBounds.beats_secant_products"
+      module: Challenge
+      status: proved
+    - source: "Sharpness at n = 134: direct product from secantTable exceeding simultaneousBound 134"
+      lean: "AffineCapSetBounds.last_secant_product_exception"
+      module: Challenge
+      status: proved
+    - source: "Affine-centroid origin-fixing theorem over ZMod 3"
+      lean: "AffineCapSetBounds.affineMap_fixes_origin_of_zero_sum"
+      module: Challenge
+      status: proved
+    - source: "Hill (1978) 112-point cap set hillCap in AG(6, 3)"
+      lean: "AffineCapSetBounds.hillCap_isCapSet_and_card"
+      module: Challenge
+      status: proved
+    - source: "Sharp upper bound ≤ 16 on every linear codimension-2 subspace section of hillCap"
+      lean: "AffineCapSetBounds.hillCap_linearCodim2_card_le"
+      module: Challenge
+      status: proved
+    - source: "Explicit 18-point noncentral affine codimension-2 flat section of hillCap"
+      lean: "AffineCapSetBounds.hillCap_noncentral_codim2_card"
+      module: Challenge
+      status: proved
+    - source: "Affine-centroid reflection-lift obstruction on hillCap: every affine automorphism with codimension-2 fixed flat satisfies b = 0 and reflection-lift size ≤ 512"
+      lean: "AffineCapSetBounds.hillCap_affine_reflectionLift_le_512"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
